@@ -57,6 +57,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Conduz triagem de contexto, classificação (CWE / MITRE ATT&CK), avaliação CID e remediação defensiva | "Tenho um servidor Ubuntu de laboratório exposto na internet. O que devo fazer?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -105,6 +106,53 @@ Quero escolher meu próximo passo na Carreira AI Builder.
 
 ---
 
+## 🛡️ Especialização: Cibersegurança e AppSec defensivo
+
+Evoluí este **DIO Agent** para atuar também como **mentor defensivo de Cibersegurança / AppSec**.
+
+### Por quê?
+
+Em segurança da informação, rodar comandos sem contexto ou copiar correções prontas não ensina a pensar em risco real. A ideia dessa especialização é formar raciocínio defensivo estruturado: primeiro entender o ambiente e a exposição, depois diferenciar vulnerabilidade técnica, ameaça e risco real, e só então planejar e validar a mitigação — sempre em escopo autorizado e sem entregar exploits prontos.
+
+### Melhoria escolhida: avaliação padronizada (CID)
+
+Para evitar análises vagas ou incompletas, a skill `vulnerability-analysis` define um formato fixo obrigatório na Etapa 3 de toda análise de falha:
+
+- **Impacto:** `Baixo | Médio | Alto | Crítico` — ligado aos ativos críticos afetados.
+- **Probabilidade:** `Baixa | Média | Alta` — ligada à exposição e facilidade de exploração.
+- **Severidade:** `Baixa | Média | Alta | Crítica` — resultado combinado no contexto atual (laboratório vs. produção).
+- **Pilares CID afetados:** `Confidencialidade / Integridade / Disponibilidade` — explicando em uma frase como cada pilar afetado sofre impacto.
+
+### Arquivos criados ou alterados nesta evolução
+
+| Arquivo | Status | O que faz |
+|---------|--------|-----------|
+| [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) | Criado | Roteiro defensivo em 4 etapas (triagem de contexto, classificação CWE/MITRE ATT&CK, avaliação padronizada CID e remediação com validação) |
+| [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md) | Criado | Explicação para humanos sobre objetivo, quando usar e fluxo esperado da skill |
+| [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) | Criado | Base de conhecimento com Vulnerabilidade, Ameaça, Risco, tríade CID e boas práticas defensivas |
+| [`agent/persona.md`](agent/persona.md) | Alterado | Adicionada a seção de atuação em cibersegurança/AppSec (contexto antes de comandos ou código) |
+| [`AGENTS.md`](AGENTS.md) | Alterado | Registrada a skill `vulnerability-analysis` na tabela de skills e `security-basics.md` na base de conhecimento |
+| [`app.py`](app.py) | Criado e corrigido | Exemplo de login com `sqlite3` usado no laboratório de SQL Injection, reescrito com consulta parametrizada (`?`) e hash `scrypt` |
+
+### Como rodar no harness
+
+1. Abra o terminal **dentro da pasta do projeto** (a mesma que contém o arquivo `AGENTS.md`, ex.: `cd dio-agent`).
+2. Inicie o harness de sua preferência a partir dessa pasta (por exemplo, Google Antigravity, Claude Code, Codex, OpenCode ou Hermes) para que ele carregue automaticamente `AGENTS.md`, `agent/persona.md` e as skills.
+3. Converse naturalmente descrevendo o cenário de segurança ou revisão de código — o agente acionará a skill `vulnerability-analysis` sozinho.
+
+### 📸 Evidências
+
+Espaços reservados para os prints dos testes práticos desta evolução:
+
+1. **Análise inicial do `app.py` (SQL Injection, exploração conceitual, MITRE ATT&CK e proposta de correção)**
+   - *[Cole o print aqui]*
+2. **Revalidação do `app.py` corrigido (confirmação da mitigação com consulta parametrizada)**
+   - *[Cole o print aqui]*
+3. **Triagem de contexto no cenário do servidor Ubuntu de laboratório exposto na internet**
+   - *[Cole o print aqui]*
+
+---
+
 ## 🔄 Mantenha o DIO Agent atualizado
 
 O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
@@ -118,10 +166,15 @@ dio-agent/
 ├── README.md                Este guia
 ├── AGENTS.md                Definição do agente (lida pelo harness)
 ├── CLAUDE.md                Atalho para o Claude Code
+├── app.py                   Laboratório de login com sqlite3 (versão corrigida)
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   ├── persona.md           A personalidade e o tom do agente (inclui postura AppSec)
+│   └── knowledge/           Base de conhecimento sobre a DIO e segurança defensiva
+│       └── security-basics.md
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   └── vulnerability-analysis/
+│       ├── SKILL.md
+│       └── README.md
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
