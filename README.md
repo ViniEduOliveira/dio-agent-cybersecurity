@@ -145,11 +145,19 @@ Para evitar análises vagas ou incompletas, a skill `vulnerability-analysis` def
 Espaços reservados para os prints dos testes práticos desta evolução:
 
 1. **Análise inicial do `app.py` (SQL Injection, exploração conceitual, MITRE ATT&CK e proposta de correção)**
-   - *[Cole o print aqui]*
+   - <img width="919" height="692" alt="Captura de tela de 2026-12-20 23-13-54" src="https://github.com/user-attachments/assets/2ea309c4-56e3-4d66-ad7c-83eefbb71133" />
+   - <img width="919" height="692" alt="Captura de tela de 2026-12-20 23-14-07" src="https://github.com/user-attachments/assets/7a990915-4369-400a-afd5-77f07e34b886" />
+   - <img width="919" height="692" alt="Captura de tela de 2026-12-20 23-14-26" src="https://github.com/user-attachments/assets/4f93901b-a009-4abb-a604-f6d075b03798" />
+
+
 2. **Revalidação do `app.py` corrigido (confirmação da mitigação com consulta parametrizada)**
-   - *[Cole o print aqui]*
+   - <img width="970" height="717" alt="Captura de tela de 2026-12-20 23-18-18" src="https://github.com/user-attachments/assets/3f465ad5-138c-43a8-b262-f88f76b85d20" />
+   - <img width="970" height="502" alt="Captura de tela de 2026-12-20 23-18-30" src="https://github.com/user-attachments/assets/7b3c950c-24b9-4a5f-b2f1-2a3d2ef5a144" />
+
+
 3. **Triagem de contexto no cenário do servidor Ubuntu de laboratório exposto na internet**
-   - *[Cole o print aqui]*
+      <img width="831" height="393" alt="image" src="https://github.com/user-attachments/assets/72ea4f0c-200b-458d-b401-0f8621a8a34a" />
+
 
 ---
 
